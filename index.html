@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informatika Digest – Transformasi Digital & Peran Manusia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root {
+  --bg:          #0a0a0f;
+  --surface:     #12121a;
+  --surface2:    #1a1a26;
+  --accent:      #c8a96e;
+  --accent2:     #7c9fff;
+  --text:        #e8e8f0;
+  --muted:       #888899;
+  --border:      rgba(200,169,110,0.2);
+  --silver:      #b0b8c8;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans', sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ── COVER ── */
+#cover {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 60% 40%, #1a1a3e 0%, #0a0a0f 60%);
+  padding:2rem;
+}
+.cover-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(200,169,110,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,169,110,.05) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:gridShift 20s linear infinite;
+}
+@keyframes gridShift { to { transform:translate(60px,60px); } }
+.orb {
+  position:absolute; border-radius:50%;
+  filter:blur(80px); opacity:.3;
+  animation:orbFloat 8s ease-in-out infinite alternate;
+}
+.orb1 { width:400px; height:400px; background:#c8a96e; top:-100px;  right:-100px; }
+.orb2 { width:300px; height:300px; background:#7c9fff; bottom:-50px; left:-50px;  animation-delay:2s; }
+.orb3 { width:200px; height:200px; background:#ff6b6b; top:50%;      left:50%;    animation-delay:4s; }
+@keyframes orbFloat { to { transform:translate(20px,-30px) scale(1.1); } }
+
+.cover-content {
+  position:relative; z-index:2;
+  text-align:center;
+  animation:fadeUp 1.2s ease forwards;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(40px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.cover-label {
+  font-family:'Space Mono',monospace;
+  font-size:clamp(.55rem,.9vw,.7rem);
+  letter-spacing:.4em; color:var(--accent);
+  text-transform:uppercase; margin-bottom:1.5rem;
+}
+.cover-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,9vw,7rem);
+  font-weight:900; line-height:.9;
+  letter-spacing:-.02em; margin-bottom:1rem;
+}
+.cover-title .l1 { color:var(--accent); display:block; }
+.cover-title .l2 { color:var(--text);   display:block; font-style:italic; font-weight:400; font-size:.6em; }
+.cover-title .l3 { color:var(--silver); display:block; font-size:.35em; font-style:normal; letter-spacing:.05em; margin-top:.5rem; }
+.cover-div   { width:60px; height:1px; background:var(--accent); margin:1.5rem auto; }
+.cover-sub   { font-size:clamp(.8rem,2vw,1rem); color:var(--muted); letter-spacing:.1em; margin-bottom:.8rem; }
+.cover-meta  { font-family:'Space Mono',monospace; font-size:clamp(.5rem,.8vw,.65rem); color:var(--muted); letter-spacing:.15em; }
+
+.scroll-hint {
+  position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  color:var(--muted); font-family:'Space Mono',monospace;
+  font-size:.6rem; letter-spacing:.2em; z-index:2;
+  cursor:pointer; animation:pulse 2s ease infinite;
+}
+.scroll-line {
+  width:1px; height:40px;
+  background:linear-gradient(to bottom,var(--accent),transparent);
+  animation:scrollLine 1.5s ease infinite;
+}
+@keyframes scrollLine {
+  0%   { transform:scaleY(0); transform-origin:top; }
+  50%  { transform:scaleY(1); transform-origin:top; }
+  100% { transform:scaleY(0); transform-origin:bottom; }
+}
+@keyframes pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+/* ── NAV ── */
+nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,10,15,.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner {
+  max-width:1200px; margin:0 auto;
+  display:flex; align-items:stretch;
+  overflow-x:auto; scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar { display:none; }
+.nav-brand {
+  font-family:'Space Mono',monospace;
+  font-size:.65rem; letter-spacing:.2em; color:var(--accent);
+  padding:1rem 1.5rem; border-right:1px solid var(--border);
+  white-space:nowrap; display:flex; align-items:center;
+}
+.nav-tabs { display:flex; flex:1; }
+.tab-btn {
+  background:none; border:none;
+  color:var(--muted); font-family:'DM Sans',sans-serif;
+  font-size:.78rem; font-weight:500; letter-spacing:.04em;
+  padding:1rem 1.1rem; cursor:pointer;
+  transition:color .3s; white-space:nowrap;
+  position:relative; text-transform:uppercase;
+}
+.tab-btn::after {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:2px; background:var(--accent);
+  transform:scaleX(0); transition:transform .3s;
+}
+.tab-btn:hover        { color:var(--text); }
+.tab-btn.active       { color:var(--accent); }
+.tab-btn.active::after{ transform:scaleX(1); }
+
+/* ── SECTIONS ── */
+.section { display:none; min-height:80vh; }
+.section.active { display:block; animation:secFade .4s ease; }
+@keyframes secFade {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── HERO ── */
+.section-hero {
+  padding:4rem 2rem 2.5rem;
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4rem; align-items:center;
+}
+.section-hero.full { grid-template-columns:1fr; text-align:center; }
+.hero-label {
+  font-family:'Space Mono',monospace;
+  font-size:.65rem; letter-spacing:.4em; color:var(--accent);
+  text-transform:uppercase; margin-bottom:1rem;
+  display:flex; align-items:center; gap:1rem;
+}
+.hero-label::before {
+  content:''; display:inline-block;
+  width:30px; height:1px; background:var(--accent);
+}
+.section-hero.full .hero-label { justify-content:center; }
+.hero-heading {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4.5vw,4rem);
+  font-weight:700; line-height:1.05;
+  letter-spacing:-.02em; margin-bottom:1.5rem;
+}
+.hero-heading .ac   { color:var(--accent); }
+.hero-heading .it   { font-style:italic; font-weight:400; }
+.hero-body {
+  font-size:clamp(.88rem,1.8vw,1rem);
+  line-height:1.8; color:var(--muted); max-width:55ch;
+}
+.section-hero.full .hero-body { margin:0 auto; }
+
+/* floating visual */
+.hero-visual {
+  position:relative; display:flex;
+  align-items:center; justify-content:center;
+}
+.macos-visual {
+  width:clamp(140px,18vw,220px); height:clamp(140px,18vw,220px);
+  border-radius:44px;
+  background:linear-gradient(135deg,#1c1c3e,#2a2a5a);
+  box-shadow:0 0 0 1px rgba(200,169,110,.3), 0 40px 80px rgba(0,0,0,.5);
+  display:flex; align-items:center; justify-content:center;
+  font-size:clamp(3rem,7vw,5rem);
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+.m-ring {
+  position:absolute; border-radius:50%;
+  border:1px solid rgba(200,169,110,.2);
+  animation:ringPulse 3s ease-in-out infinite;
+}
+.r1{width:clamp(180px,22vw,280px); height:clamp(180px,22vw,280px);}
+.r2{width:clamp(220px,27vw,340px); height:clamp(220px,27vw,340px); animation-delay:.5s;}
+@keyframes ringPulse { 0%,100%{opacity:.3;transform:scale(1)} 50%{opacity:.7;transform:scale(1.02)} }
+
+/* ── CONTENT AREA ── */
+.content-area { max-width:1200px; margin:0 auto; padding:1.5rem 2rem 5rem; }
+
+/* ── GRIDS ── */
+.two-col   { display:grid; grid-template-columns:1fr 1fr;        gap:1.5rem; margin-bottom:1.5rem; }
+.three-col { display:grid; grid-template-columns:repeat(3,1fr);  gap:1.5rem; margin-bottom:1.5rem; }
+
+/* ── CARD ── */
+.card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:12px; padding:1.8rem;
+  transition:transform .3s, border-color .3s, box-shadow .3s;
+  position:relative; overflow:hidden;
+}
+.card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0; transition:opacity .3s;
+}
+.card:hover { border-color:rgba(200,169,110,.4); transform:translateY(-4px); box-shadow:0 20px 40px rgba(0,0,0,.3); }
+.card:hover::before { opacity:1; }
+.card-icon  { font-size:2rem; margin-bottom:1rem; display:block; }
+.card-title {
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem; font-weight:700; margin-bottom:.7rem; color:var(--text);
+}
+.card-body  { font-size:.88rem; line-height:1.8; color:var(--muted); }
+.hl-card    { background:linear-gradient(135deg,rgba(200,169,110,.1),rgba(124,159,255,.05)); border-color:rgba(200,169,110,.3); }
+
+/* ── SECTION DIVIDER ── */
+.sdiv {
+  display:flex; align-items:center; gap:1.5rem;
+  margin:2.5rem 0 1.5rem;
+}
+.sdiv-label {
+  font-family:'Space Mono',monospace;
+  font-size:.62rem; letter-spacing:.3em;
+  color:var(--accent); text-transform:uppercase; white-space:nowrap;
+}
+.sdiv-line { flex:1; height:1px; background:var(--border); }
+
+/* ── EDITORIAL QUOTE ── */
+.eq {
+  background:linear-gradient(135deg,rgba(200,169,110,.08),rgba(124,159,255,.04));
+  border-left:3px solid var(--accent);
+  padding:1.8rem 2rem; border-radius:0 8px 8px 0;
+  margin:2rem 0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1rem,2.5vw,1.3rem);
+  font-style:italic; line-height:1.6; color:var(--text);
+  display:flex;
+  flex-direction:column;
+}
+.eq-attr {
+  display:block;
+  text-align:right;
+  font-size:.75em;
+  margin-top:.8rem;
+  color:var(--muted);
+  font-style:normal;
+}
+
+/* ── STAT STRIP ── */
+.stat-strip {
+  display:flex; background:var(--surface);
+  border:1px solid var(--border); border-radius:12px;
+  overflow:hidden; margin-bottom:2.5rem;
+}
+.stat-item {
+  flex:1; padding:1.4rem 1rem;
+  text-align:center; border-right:1px solid var(--border);
+}
+.stat-item:last-child { border-right:none; }
+.stat-num {
+  font-family:'Space Mono',monospace;
+  font-size:clamp(1.2rem,3vw,1.8rem); font-weight:700;
+  color:var(--accent); display:block; margin-bottom:.3rem;
+}
+.stat-label { font-size:.72rem; color:var(--muted); }
+
+/* ── REDAKSI CARD ── */
+.redaksi-card {
+  display:grid; grid-template-columns:240px 1fr;
+  gap:2.5rem; background:var(--surface);
+  border:1px solid var(--border); border-radius:16px;
+  padding:2.5rem; margin-bottom:2.5rem;
+}
+.redaksi-left { text-align:center; }
+.redaksi-icon {
+  width:72px; height:72px; border-radius:18px;
+  background:linear-gradient(135deg,var(--accent),#a07840);
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.2rem; margin:0 auto 1.2rem;
+}
+.redaksi-school {
+  font-family:'Space Mono',monospace;
+  font-size:.62rem; letter-spacing:.15em;
+  color:var(--muted); text-transform:uppercase; line-height:1.7;
+}
+.team-grid { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-top:1.2rem; }
+.team-member {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:8px; padding:.9rem; font-size:.85rem;
+}
+.member-num  { font-family:'Space Mono',monospace; color:var(--accent); font-size:.68rem; margin-top:.4rem; }
+.member-name { font-weight:600; color:var(--text); }
+
+/* ── TIMELINE (selang-seling) ── */
+.timeline {
+  position:relative;
+  padding:2rem 0 3rem;
+  margin-bottom:3rem;
+  display:grid;
+  grid-template-columns:1fr 2px 1fr;
+  gap:3rem;
+  align-items:start;
+}
+/* garis tengah */
+.timeline::before {
+  content:'';
+  position:absolute; left:50%; top:0; bottom:0;
+  width:2px; background:var(--border);
+  transform:translateX(-50%);
+}
+.tl-item {
+  position:relative;
+  margin-bottom:2.5rem;
+}
+/* ganjil = kanan */
+.tl-item:nth-child(1) { grid-column:3; grid-row:1; text-align:left; padding-left:2.4rem; }
+.tl-item:nth-child(3) { grid-column:3; grid-row:3; text-align:left; padding-left:2.4rem; }
+.tl-item:nth-child(5) { grid-column:3; grid-row:5; text-align:left; padding-left:2.4rem; }
+/* genap = kiri */
+.tl-item:nth-child(2) { grid-column:1; grid-row:2; text-align:right; padding-right:2.4rem; }
+.tl-item:nth-child(4) { grid-column:1; grid-row:4; text-align:right; padding-right:2.4rem; }
+.tl-item:nth-child(6) { grid-column:1; grid-row:6; text-align:right; padding-right:2.4rem; }
+/* dot */
+.tl-dot {
+  position:absolute; top:.35rem;
+  width:14px; height:14px; border-radius:50%;
+  background:var(--accent); border:2px solid var(--bg);
+  box-shadow:0 0 0 2px var(--accent); z-index:1;
+}
+.tl-item:nth-child(odd)  .tl-dot { left:0;   transform:translateX(-100%) translateX(-7px); }
+.tl-item:nth-child(even) .tl-dot { right:0;  transform:translateX(100%) translateX(7px);  }
+/* clear after last item */
+.tl-clear { display:none; }
+
+.tl-year {
+  font-family:'Space Mono',monospace;
+  font-size:1.05rem; font-weight:700; color:var(--accent);
+  margin-bottom:.3rem; line-height:1;
+}
+.tl-title { font-weight:600; color:var(--text); font-size:.92rem; margin-bottom:.4rem; }
+.tl-text  { font-size:.84rem; line-height:1.75; color:var(--muted); }
+
+/* ── IMPACT GRID ── */
+.impact-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem; }
+.c-pos { border-color:rgba(100,200,100,.3); background:rgba(100,200,100,.05); }
+.c-pos::before { background:linear-gradient(90deg,transparent,rgba(100,200,100,.6),transparent); }
+.c-neg { border-color:rgba(255,107,107,.3); background:rgba(255,107,107,.05); }
+.c-neg::before { background:linear-gradient(90deg,transparent,rgba(255,107,107,.6),transparent); }
+.itag {
+  font-family:'Space Mono',monospace; font-size:.58rem;
+  letter-spacing:.18em; text-transform:uppercase;
+  padding:.25rem .65rem; border-radius:999px;
+  display:inline-block; margin-bottom:.9rem;
+}
+.tp { background:rgba(100,200,100,.2); color:#6ec86e; }
+.tn { background:rgba(255,107,107,.2); color:#ff6b6b; }
+
+/* ── HAKI GRID ── */
+.haki-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:2rem; }
+.haki-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:1.7rem; text-align:center;
+  transition:transform .3s, border-color .3s, box-shadow .3s;
+}
+.haki-card:hover { transform:translateY(-6px); border-color:rgba(200,169,110,.4); box-shadow:0 20px 40px rgba(0,0,0,.3); }
+.haki-icon  { font-size:2.2rem; margin-bottom:.9rem; }
+.haki-lbl   { font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:.2em; color:var(--accent); text-transform:uppercase; margin-bottom:.4rem; }
+.haki-name  { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; margin-bottom:.65rem; }
+.haki-desc  { font-size:.82rem; line-height:1.7; color:var(--muted); }
+
+/* ── LICENSE ── */
+.lic-item {
+  display:grid; grid-template-columns:160px 1fr; gap:1.5rem;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:1.4rem; margin-bottom:1rem;
+  transition:border-color .3s, background .3s;
+}
+.lic-item:hover { border-color:rgba(200,169,110,.4); background:rgba(200,169,110,.03); }
+.lic-name { font-family:'Space Mono',monospace; font-size:.78rem; font-weight:700; color:var(--accent); line-height:1.4; }
+.lic-desc { font-size:.84rem; line-height:1.75; color:var(--muted); }
+
+/* ── PROF CARD ── */
+.prof-card {
+  display:grid; grid-template-columns:64px 1fr; gap:1.5rem;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:12px; padding:1.5rem; margin-bottom:1.4rem;
+  transition:border-color .3s, transform .3s;
+}
+.prof-card:hover { border-color:rgba(200,169,110,.4); transform:translateX(8px); }
+.prof-num   { font-family:'Space Mono',monospace; font-size:2.2rem; font-weight:700; color:rgba(200,169,110,.2); line-height:1; }
+.prof-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; margin-bottom:.5rem; color:var(--accent); }
+.prof-body  { font-size:.84rem; line-height:1.75; color:var(--muted); }
+.sal-badge  {
+  display:inline-block; font-family:'Space Mono',monospace; font-size:.62rem;
+  background:rgba(200,169,110,.1); border:1px solid rgba(200,169,110,.3);
+  color:var(--accent); padding:.25rem .65rem; border-radius:4px; margin-top:.7rem;
+}
+
+/* ── MAJOR ITEM ── */
+.major-item {
+  display:grid; grid-template-columns:40px 1fr; gap:1rem;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:1.4rem; margin-bottom:.9rem;
+  transition:border-color .3s, transform .3s;
+}
+.major-item:hover { border-color:rgba(124,159,255,.4); transform:translateX(6px); }
+.major-num2  { font-family:'Space Mono',monospace; font-size:1.05rem; font-weight:700; color:var(--accent2); }
+.major-title { font-weight:600; font-size:.93rem; color:var(--text); margin-bottom:.35rem; }
+.major-desc  { font-size:.84rem; line-height:1.7; color:var(--muted); }
+.uni-tag     {
+  font-family:'Space Mono',monospace; font-size:.58rem;
+  background:rgba(124,159,255,.1); border:1px solid rgba(124,159,255,.2);
+  color:var(--accent2); padding:.2rem .5rem; border-radius:3px;
+  display:inline-block; margin-top:.5rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  background:var(--surface); border-top:1px solid var(--border);
+  padding:2.5rem 2rem; text-align:center; margin-top:3rem;
+}
+.footer-title { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--accent); margin-bottom:.4rem; }
+.footer-sub   { font-family:'Space Mono',monospace; font-size:.62rem; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
+
+/* ── REFERENCE LINKS ── */
+.ref-link {
+  color:var(--accent2);
+  text-decoration:none;
+  transition:color .3s, text-decoration .3s;
+  border-bottom:1px solid rgba(124,159,255,.3);
+}
+.ref-link:hover {
+  color:#9fb8ff;
+  border-bottom-color:rgba(124,159,255,.6);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE – tablet 768px
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* layout */
+  .section-hero     { grid-template-columns:1fr; gap:1.5rem; padding:3rem 1.2rem 1.5rem; }
+  .two-col          { grid-template-columns:1fr; }
+  .three-col        { grid-template-columns:1fr; }
+  .impact-grid      { grid-template-columns:1fr; }
+  .haki-grid        { grid-template-columns:1fr; }
+  .content-area     { padding:1rem 1.2rem 4rem; }
+  .redaksi-card     { grid-template-columns:1fr; gap:1.5rem; padding:1.5rem; }
+  .lic-item         { grid-template-columns:1fr; }
+  .hero-visual      { display:none; }
+
+  /* stat strip */
+  .stat-strip       { flex-wrap:wrap; }
+  .stat-item        { flex:1 1 50%; border-right:none; border-bottom:1px solid var(--border); min-width:50%; }
+  .stat-item:nth-child(odd)  { border-right:1px solid var(--border); }
+  .stat-item:last-child      { border-bottom:none; }
+
+  /* nav */
+  .nav-brand        { display:none; }
+  .tab-btn          { font-size:.66rem; padding:.85rem .75rem; }
+
+  /* cover */
+  .cover-title      { font-size:clamp(2.4rem,12vw,4rem); }
+
+  /* quotes */
+  .eq               { font-size:.95rem; padding:1.2rem 1.4rem; }
+
+  /* section divider */
+  .sdiv             { margin:2rem 0 1.2rem; }
+
+  /* prof card */
+  .prof-card        { grid-template-columns:1fr; gap:.4rem; }
+  .prof-num         { font-size:1.4rem; }
+
+  /* ── TIMELINE mobile: single column, line on left ── */
+  .timeline {
+    grid-template-columns:auto 2px 1fr;
+    gap:0 1.5rem;
+    padding:2rem 0 3rem;
+  }
+  .timeline::before { left:8px; transform:none; }
+
+  .tl-item {
+    grid-column:3;
+    text-align:left;
+    padding-left:2.6rem;
+    padding-right:0;
+    margin-bottom:2rem;
+  }
+  .tl-item:nth-child(odd)  .tl-dot,
+  .tl-item:nth-child(even) .tl-dot {
+    left:0;
+    right:auto;
+    transform:translateX(-100%) translateX(-13px);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE – small phone 480px
+═══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .team-grid   { grid-template-columns:1fr; }
+  .tab-btn     { font-size:.6rem; padding:.8rem .6rem; letter-spacing:0; }
+  .stat-item   { flex:1 1 100%; border-right:none !important; }
+  .stat-num    { font-size:1.3rem; }
+  .hero-heading{ font-size:clamp(1.7rem,7vw,2.5rem); }
+  .cover-title { font-size:clamp(2rem,14vw,3.5rem); }
+}
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <div class="cover-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="cover-content">
+    <p class="cover-label">E-Magazine Informatika</p>
+    <h1 class="cover-title">
+      <span class="l1">Informatika</span>
+      <span class="l2">digest</span>
+      <span class="l3">macOS Edition</span>
+    </h1>
+    <div class="cover-div"></div>
+    <p class="cover-sub">Transformasi Digital &amp; Peran Manusia</p>
+    <p class="cover-meta">Kelompok 6 &nbsp;|&nbsp; Kelas X.1 &nbsp;|&nbsp; SMA PL II Servasius &nbsp;|&nbsp; 2026</p>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">ID &middot; Digest</div>
+    <div class="nav-tabs">
+      <button class="tab-btn active"   onclick="showTab('redaksi')">Salam Redaksi</button>
+      <button class="tab-btn"          onclick="showTab('pendahuluan')">Pendahuluan</button>
+      <button class="tab-btn"          onclick="showTab('origin')">The Origin</button>
+      <button class="tab-btn"          onclick="showTab('law')">Rule of Law</button>
+      <button class="tab-btn"          onclick="showTab('impact')">Impact Corner</button>
+      <button class="tab-btn"          onclick="showTab('future')">Future Scout</button>
+      <button class="tab-btn"          onclick="showTab('kesimpulan')">Kesimpulan</button>
+    </div>
+  </div>
+</nav>
+
+<section id="tab-redaksi" class="section active">
+  <div class="section-hero">
+    <div>
+      <p class="hero-label">Pembuka</p>
+      <h2 class="hero-heading">Salam <span class="ac it">Redaksi</span></h2>
+      <p class="hero-body">E-Magazine "Informatika Digest: Transformasi Digital &amp; Peran Manusia" membahas sistem operasi macOS secara mendalam. Disusun sebagai pemenuhan projek ASAF pelajaran Informatika, majalah ini menjadi sarana untuk menambah wawasan mengenai perkembangan teknologi digital dan pengaruhnya terhadap kehidupan manusia.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="m-ring r1"></div>
+      <div class="m-ring r2"></div>
+      <div class="macos-visual">
+        <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=400&auto=format&fit=crop" alt="Apple Sign" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
+      </div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="eq">"If you haven't found it yet, keep looking. Don't settle. As with all matters of the heart, you'll know when you find it. And, like any great relationship, it just gets better and better as the years roll on." <span class="eq-attr">—Steve Jobs</span></div>
+    <div class="sdiv"><span class="sdiv-label">Tim Redaksi</span><div class="sdiv-line"></div></div>
+    <div class="redaksi-card">
+      <div class="redaksi-left">
+        <div class="redaksi-icon">
+          <img src="https://smapl2servasius.pangudiluhur.sch.id/wp-content/uploads/sites/13/2023/10/PLservas.png" alt="Logo SMA PL II Servasius" style="width:100%; height:100%; object-fit:contain; border-radius:inherit;">
+        </div>
+        <p class="redaksi-school">SMA PL II SERVASIUS<br>Kelas X.1 · Tahun 2026<br><br>Informatika ASAF Project</p>
+      </div>
+      <div>
+        <p class="hero-label">Anggota</p>
+        <h3 class="hero-heading" style="font-size:1.8rem;">Kelompok <span class="ac">6</span></h3>
+        <p style="color:var(--muted);font-size:.87rem;margin-bottom:1.2rem;line-height:1.7;">Majalah ini disusun oleh empat anggota yang berkolaborasi membahas sejarah macOS, aspek hukum dan etika digital, dampak teknologi, serta peluang profesi di bidang informatika.</p>
+        <div class="team-grid">
+          <div class="team-member"><div class="member-name">Davine Olive C. R</div><div class="member-num">Nomor Absen: 12</div></div>
+          <div class="team-member"><div class="member-name">Harfrian Pribadi S. P</div><div class="member-num">Nomor Absen: 17</div></div>
+          <div class="team-member"><div class="member-name">Louis Jonathan U. S</div><div class="member-num">Nomor Absen: 21</div></div>
+          <div class="team-member"><div class="member-name">Nathanael Prabu S</div><div class="member-num">Nomor Absen: 23</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Bagian Utama</span></div>
+      <div class="stat-item"><span class="stat-num">1984</span><span class="stat-label">Tahun Macintosh Pertama</span></div>
+      <div class="stat-item"><span class="stat-num">1.8B</span><span class="stat-label">Perangkat Apple Aktif 2024</span></div>
+      <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">Anggota Tim</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-pendahuluan" class="section">
+  <div class="section-hero">
+    <div>
+      <p class="hero-label">Bagian 1</p>
+      <h2 class="hero-heading"><span class="ac">Penda</span><span class="it">huluan</span></h2>
+      <p class="hero-body">Perkembangan teknologi digital telah membawa perubahan besar dalam kehidupan manusia. Komputer dan internet kini digunakan dalam berbagai bidang seperti pendidikan, komunikasi, bisnis, kesehatan, dan hiburan.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="m-ring r1"></div><div class="m-ring r2"></div>
+      <div class="macos-visual">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=400&auto=format&fit=crop" alt="MacBook Minimalist" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
+      </div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="two-col">
+      <div class="card hl-card">
+        <div class="card-title">Latar Belakang</div>
+        <p class="card-body">Salah satu teknologi yang berkembang pesat adalah sistem operasi komputer, yang menjadi penghubung utama antara pengguna dan perangkat digital. macOS, dikembangkan Apple untuk komputer Macintosh, terus mengalami inovasi dan menjadi salah satu sistem operasi yang banyak digunakan di dunia teknologi.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Tujuan E-Magazine</div>
+        <p class="card-body">Penyusunan ini bertujuan untuk menambah wawasan mengenai perkembangan teknologi digital, khususnya sistem operasi macOS. Majalah ini membahas sejarah, aspek hukum, etika digital, dampak sosial-lingkungan, dan peluang karier di bidang informatika.</p>
+      </div>
+    </div>
+    <div class="sdiv"><span class="sdiv-label">Teori</span><div class="sdiv-line"></div></div>
+    <div class="card hl-card">
+      <div class="card-title">Teori Singkat: Apa itu macOS?</div>
+      <p class="card-body">macOS merupakan sistem operasi berbasis UNIX yang dikembangkan oleh Apple khusus untuk komputer Macintosh. Sistem ini dirancang untuk memberikan kestabilan, keamanan, dan integrasi yang optimal antara perangkat keras dan lunak dalam ekosistem Apple.</p>
+      <br>
+      <p class="card-body">Berbeda dengan sistem operasi open-source, macOS menggunakan lisensi proprietary sehingga pengembangan dan distribusinya dikendalikan langsung oleh Apple. Ini membuat macOS memiliki performa yang lebih stabil dan terorganisir, namun pengguna memiliki keterbatasan dalam memodifikasi sistem secara bebas.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tab-origin" class="section">
+  <div class="section-hero">
+    <div>
+      <p class="hero-label">Bagian 2</p>
+      <h2 class="hero-heading"><span class="it ac">The</span> Origin</h2>
+      <p class="hero-body">Mac OS merupakan sistem operasi yang dikembangkan untuk komputer Macintosh milik Steve Jobs melalui Apple. Perjalanannya dimulai pada tahun 1984 ketika Apple memperkenalkan Macintosh pertama dengan tampilan grafis (GUI).</p>
+    </div>
+    <div class="hero-visual">
+      <div class="m-ring r1"></div><div class="m-ring r2"></div>
+      <div class="macos-visual">
+        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=400&auto=format&fit=crop" alt="Desktop Monitor" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
+      </div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="sdiv"><span class="sdiv-label">Tokoh Kunci</span><div class="sdiv-line"></div></div>
+    <div class="two-col" style="margin-bottom:2.5rem;">
+      <div class="card hl-card">
+        <img src="https://i.pinimg.com/1200x/fe/f1/4a/fef14a425027ecad21786b05ab1db424.jpg" alt="Steve Jobs" style="width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:1.2rem; border: 1px solid var(--border);">
+        <div class="card-title">Steve Jobs</div>
+        <p class="card-body">Pendiri Apple Inc. yang memperkenalkan Macintosh pada 1984. Pada 2001, ia merevolusi dunia komputer kembali dengan Mac OS X berbasis UNIX, tampilan Aqua yang modern, dan fondasi yang digunakan macOS hingga hari ini.</p>
+      </div>
+      <div class="card">
+        <img src="https://www.holo.mg/wp-content/uploads/2025/06/HOLO-STREAM-20250605-Bill-Atkinson-1200x750-1.jpg" alt="Bill Atkinson" style="width:100%; height:200px; object-fit:cover; object-position:center -38px; border-radius:8px; margin-bottom:1.2rem; border: 1px solid var(--border);">
+        <div class="card-title">Bill Atkinson</div>
+        <p class="card-body">Berperan penting dalam menciptakan tampilan grafis Macintosh. Kontribusinya membuat sistem operasi Mac dikenal modern dan nyaman. Antarmuka yang ia rancang menjadi standar bagi komputer personal di seluruh dunia.</p>
+      </div>
+    </div>
+    <div class="sdiv"><span class="sdiv-label">Timeline Perkembangan</span><div class="sdiv-line"></div></div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1984</div>
+        <div class="tl-title">System 1 — System Software</div>
+        <div class="tl-text">Apple memperkenalkan Macintosh pertama dengan tampilan berbasis ikon, jendela, dan mouse. Revolusioner karena sudah menggunakan GUI sehingga komputer menjadi lebih mudah digunakan masyarakat umum.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1990s</div>
+        <div class="tl-title">Mac OS Classic</div>
+        <div class="tl-text">macOS disempurnakan melalui Mac OS Classic pada Macintosh generasi awal. Mendukung multitasking sederhana dan pengalaman penggunaan yang lebih interaktif dibanding sistem lain saat itu.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2001</div>
+        <div class="tl-title">Mac OS X Lahir</div>
+        <div class="tl-text">Steve Jobs memperkenalkan Mac OS X dengan teknologi berbasis UNIX, keamanan dan kestabilan yang lebih baik, serta tampilan Aqua yang modern. Fondasi dari macOS yang kita kenal hari ini.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2020s</div>
+        <div class="tl-title">Era Apple Silicon</div>
+        <div class="tl-text">macOS modern hadir dengan sinkronisasi iPhone dan iPad, chip Apple Silicon M1/M2/M3, performa hemat daya, dan integrasi kecerdasan buatan yang semakin dalam.</div>
+      </div>
+      <div class="tl-clear"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-law" class="section">
+  <div class="section-hero">
+    <div>
+      <p class="hero-label">Bagian 3</p>
+      <h2 class="hero-heading"><span class="it ac">The Rule</span> of Law</h2>
+      <p class="hero-body">HAKI adalah hak hukum yang diberikan kepada pencipta atas karya intelektual mereka. Dalam dunia perangkat lunak, HAKI melindungi kode, antarmuka, dan desain dari penggunaan tanpa izin.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="m-ring r1"></div><div class="m-ring r2"></div>
+      <div class="macos-visual">
+        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=400&auto=format&fit=crop" alt="Legal Gavel" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
+      </div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="sdiv"><span class="sdiv-label">HAKI dalam Ekosistem Apple</span><div class="sdiv-line"></div></div>
+    <div class="haki-grid">
+      <div class="haki-card">
+        <div class="haki-icon">©️</div>
+        <div class="haki-lbl">Hak Cipta</div>
+        <div class="haki-name">Copyright</div>
+        <p class="haki-desc">Melindungi ekspresi karya seperti kode sumber macOS, ikon, dan antarmuka Aqua. Pemilik: Apple Inc.</p>
+      </div>
+      <div class="haki-card">
+        <div class="haki-icon">™️</div>
+        <div class="haki-lbl">Merek Dagang</div>
+        <div class="haki-name">Trademark</div>
+        <p class="haki-desc">Melindungi nama dan logo seperti "macOS", "Finder", "Apple". Tidak boleh digunakan tanpa izin Apple.</p>
+      </div>
+      <div class="haki-card">
+        <div class="haki-icon">🔬</div>
+        <div class="haki-lbl">Paten</div>
+        <div class="haki-name">Patent</div>
+        <p class="haki-desc">Apple memiliki ribuan paten terkait teknologi di Mac, dari Multi-Touch hingga desain chip Apple Silicon.</p>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.04);margin-bottom:2rem;">
+      <div class="card-title" style="color:#ff6b6b;">Pelanggaran HAKI: Hackintosh</div>
+      <p class="card-body">Memasang macOS pada PC non-Apple secara resmi melanggar Apple's EULA dan hak cipta Apple. Penggunaan software ilegal tidak hanya melanggar HAKI, tetapi juga meningkatkan risiko malware dan pencurian data pribadi.</p>
+    </div>
+    <div class="sdiv"><span class="sdiv-label">Jenis Lisensi Perangkat Lunak</span><div class="sdiv-line"></div></div>
+    <div class="lic-item"><div class="lic-name">Proprietary License</div><p class="lic-desc">Kode sumber tidak dibagikan. Pengguna hanya membeli hak pakai dan tidak boleh memodifikasi atau mendistribusikan ulang. macOS menggunakan lisensi ini — hanya boleh dipasang di perangkat Apple.</p></div>
+    <div class="lic-item"><div class="lic-name">MIT License</div><p class="lic-desc">Lisensi open source paling sederhana. Pengguna boleh menggunakan, menyalin, memodifikasi, dan mendistribusikan kode asal menyertakan teks lisensi asli. Banyak library iOS/Mac menggunakannya, contohnya Alamofire.</p></div>
+    <div class="lic-item"><div class="lic-name">GNU GPL v3</div><p class="lic-desc">Lisensi copyleft kuat. Siapa pun yang memodifikasi dan mendistribusikan kode GPL harus merilis modifikasinya dengan lisensi GPL juga. Apple pernah berkonflik dengan GPL v3 karena kebijakan App Store.</p></div>
+    <div class="lic-item"><div class="lic-name">Apple Public Source License</div><p class="lic-desc">Lisensi khusus Apple untuk beberapa komponen open source macOS seperti Darwin. Memperbolehkan modifikasi dengan syarat distribusi yang ketat.</p></div>
+    <div class="lic-item"><div class="lic-name">Creative Commons</div><p class="lic-desc">Digunakan untuk konten digital seperti foto, musik, dan artikel di ekosistem Mac. Tipe: CC BY (bebas dengan sebut nama), CC BY-SA (lisensi sama), CC BY-NC (non-komersial).</p></div>
+    <div class="sdiv"><span class="sdiv-label">Keamanan Digital</span><div class="sdiv-line"></div></div>
+    <div class="three-col">
+      <div class="card"><div class="card-title">Gatekeeper</div><p class="card-body">Memblokir aplikasi yang tidak memiliki sertifikat dari Apple, melindungi dari software berbahaya.</p></div>
+      <div class="card"><div class="card-title">FileVault</div><p class="card-body">Enkripsi seluruh disk secara otomatis untuk melindungi data dari akses tanpa izin.</p></div>
+      <div class="card"><div class="card-title">Touch ID</div><p class="card-body">Autentikasi biometrik untuk masuk ke perangkat dan mengautorasi transaksi secara aman.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-impact" class="section">
+  <div class="section-hero">
+    <div>
+      <p class="hero-label">Bagian 4</p>
+      <h2 class="hero-heading"><span class="it ac">Impact</span> Corner</h2>
+      <p class="hero-body">Analisis dampak TIK terhadap kehidupan sosial dan lingkungan. Perkembangan teknologi membawa manfaat sekaligus tantangan bagi masyarakat.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="m-ring r1"></div><div class="m-ring r2"></div>
+      <div class="macos-visual">
+        <img src="https://images.unsplash.com/photo-1614036634955-ae5e90f9cb9c?q=80&w=400&auto=format&fit=crop" alt="Digital Earth" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
+      </div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="sdiv"><span class="sdiv-label">Dampak Sosial</span><div class="sdiv-line"></div></div>
+    <div class="impact-grid">
+      <div class="card c-pos">
+        <span class="itag tp">Dampak Positif</span>
+        <div class="card-title">Konektivitas &amp; Produktivitas</div>
+        <p class="card-body">Ekosistem Apple yang terintegrasi melalui AirDrop, iCloud, dan Universal Control memudahkan kolaborasi tanpa batas ruang. FaceTime memperkuat komunikasi global. Fitur VoiceOver dan AssistiveTouch membantu penyandang disabilitas menggunakan teknologi secara mandiri.</p>
+      </div>
+      <div class="card c-neg">
+        <span class="itag tn">Dampak Negatif</span>
+        <div class="card-title">Isolasi &amp; Kesenjangan Digital</div>
+        <p class="card-body">Penggunaan berlebihan memicu isolasi sosial dan FOMO. Ketergantungan media sosial menyebabkan stres dan kecemasan. Harga MacBook yang tinggi menciptakan kesenjangan digital yang memperbesar ketimpangan pendidikan.</p>
+      </div>
+    </div>
+    <div class="sdiv"><span class="sdiv-label">Dampak Lingkungan</span><div class="sdiv-line"></div></div>
+    <div class="impact-grid">
+      <div class="card c-pos">
+        <span class="itag tp">Positif</span>
+        <div class="card-title">Efisiensi Energi &amp; Material</div>
+        <p class="card-body">Chip Apple Silicon dirancang jauh lebih hemat energi. macOS memiliki manajemen daya yang mengoptimalkan baterai. Apple menggunakan aluminium daur ulang dan energi terbarukan dalam proses produksi.</p>
+      </div>
+      <div class="card c-neg">
+        <span class="itag tn">Negatif</span>
+        <div class="card-title">E-Waste &amp; Bahan Baku</div>
+        <p class="card-body">Produksi perangkat membutuhkan litium dan logam tanah jarang yang proses penambangannya merusak lingkungan. Pergantian perangkat yang cepat meningkatkan limbah elektronik yang mengandung timbal dan merkuri berbahaya.</p>
+      </div>
+    </div>
+    <div class="three-col">
+      <div class="card"><span class="card-icon">♻️</span><div class="card-title">Program Trade-In</div><p class="card-body">Apple menyediakan program trade-in dan daur ulang perangkat sebagai upaya mengelola limbah elektronik.</p></div>
+      <div class="card"><span class="card-icon">🔋</span><div class="card-title">Apple Silicon</div><p class="card-body">Chip M1/M2/M3 terbukti jauh lebih hemat energi dibanding chip Intel sebelumnya, mengurangi konsumsi listrik secara signifikan.</p></div>
+      <div class="card"><span class="card-icon">🌱</span><div class="card-title">Energi Terbarukan</div><p class="card-body">Apple berupaya mengurangi emisi karbon melalui penggunaan energi terbarukan di seluruh fasilitas produksi globalnya.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-future" class="section">
+  <div class="section-hero">
+    <div>
+      <p class="hero-label">Bagian 5</p>
+      <h2 class="hero-heading"><span class="it ac">Future</span> Scout</h2>
+      <p class="hero-body">Profesi masa depan di dunia informatika dan teknologi Apple. Ekosistem Apple menciptakan banyak peluang karier yang menjanjikan bagi generasi berikutnya.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="m-ring r1"></div><div class="m-ring r2"></div>
+      <div class="macos-visual">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=400&auto=format&fit=crop" alt="Coding Professional" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">
+      </div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="sdiv"><span class="sdiv-label">Profesi Unggulan</span><div class="sdiv-line"></div></div>
+    <div class="prof-card">
+      <div class="prof-num">01</div>
+      <div>
+        <div class="prof-title">iOS &amp; macOS Developer</div>
+        <p class="prof-body">Membangun aplikasi untuk iPhone, iPad, dan Mac menggunakan Swift atau Objective-C di lingkungan Xcode. Apple memiliki lebih dari 1,8 miliar perangkat aktif pada 2024.<br><br>Keahlian: Swift, SwiftUI, UIKit, Xcode, App Store Connect</p>
+        <span class="sal-badge">IDR 8–25 juta/bulan &nbsp;|&nbsp; USD 90.000–150.000/tahun (remote)</span>
+      </div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-num">02</div>
+      <div>
+        <div class="prof-title">Machine Learning / AI Engineer</div>
+        <p class="prof-body">Mengembangkan model AI dengan Mac sebagai platform utama. Apple Silicon memiliki Neural Engine yang mempercepat komputasi machine learning secara lokal tanpa perlu server cloud.<br><br>Keahlian: Python, Core ML, TensorFlow, PyTorch, Create ML</p>
+      </div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-num">03</div>
+      <div>
+        <div class="prof-title">System Administrator / IT Support Apple</div>
+        <p class="prof-body">Mengelola fleet perangkat Mac di perusahaan menggunakan Apple Business Manager dan MDM. Makin relevan seiring perusahaan besar mengadopsi Mac sebagai perangkat kerja standar.<br><br>Sertifikasi: Apple Certified Support Professional (ACSP)</p>
+      </div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-num">04</div>
+      <div>
+        <div class="prof-title">UI/UX Designer (Platform Apple)</div>
+        <p class="prof-body">Merancang antarmuka mengikuti Human Interface Guidelines (HIG) Apple. Desainer yang memahami standar Apple sangat dicari perusahaan yang menargetkan pengguna iOS dan macOS.<br><br>Keahlian: Figma, Sketch (khusus Mac), Adobe XD, HIG</p>
+      </div>
+    </div>
+    <div class="sdiv"><span class="sdiv-label">Jurusan Kuliah</span><div class="sdiv-line"></div></div>
+    <div class="major-item"><div class="major-num2">1</div><div><div class="major-title">Teknik Informatika</div><p class="major-desc">Pemrograman, algoritma, dan pengembangan perangkat lunak. Fondasi utama untuk iOS/macOS Developer atau AI Engineer.</p><span class="uni-tag">UI · ITB · ITS · Binus · Telkom University</span></div></div>
+    <div class="major-item"><div class="major-num2">2</div><div><div class="major-title">Sistem Informasi</div><p class="major-desc">Pengelolaan sistem teknologi dalam organisasi. Relevan untuk SysAdmin dan IT Support Apple di perusahaan.</p><span class="uni-tag">UGM · Binus · Unpad · Udinus</span></div></div>
+    <div class="major-item"><div class="major-num2">3</div><div><div class="major-title">Desain Komunikasi Visual — peminatan UI/UX</div><p class="major-desc">Desain visual dan interaksi pengguna. Langsung relevan untuk UI/UX Designer di platform Apple.</p><span class="uni-tag">ITB · IKJ · Binus · UMN</span></div></div>
+    <div class="major-item"><div class="major-num2">4</div><div><div class="major-title">Teknik Elektro / Teknik Komputer</div><p class="major-desc">Hardware, arsitektur komputer, dan embedded systems. Relevan untuk memahami chip Apple Silicon dan pengembangan sistem tingkat rendah.</p><span class="uni-tag">ITB · UI · ITS</span></div></div>
+    <div class="major-item"><div class="major-num2">5</div><div><div class="major-title">Keamanan Siber (Cybersecurity)</div><p class="major-desc">Keamanan jaringan, enkripsi, dan forensik digital. Mendukung profesi Cybersecurity Analyst di ekosistem macOS.</p><span class="uni-tag">Binus · Telkom University · UIN Syarif Hidayatullah</span></div></div>
+  </div>
+</section>
+
+<section id="tab-kesimpulan" class="section">
+  <div class="section-hero full">
+    <div>
+      <p class="hero-label">Penutup</p>
+      <h2 class="hero-heading">Kesimpulan</h2>
+      <p class="hero-body">Perkembangan teknologi digital, khususnya macOS, menunjukkan bagaimana teknologi terus berkembang untuk mendukung kebutuhan manusia dalam berbagai bidang.</p>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="three-col">
+      <div class="card hl-card"><span class="card-icon">🏛️</span><div class="card-title">Sejarah Panjang</div><p class="card-body">Dari Macintosh 1984 hingga macOS modern dengan Apple Silicon, Apple menghadirkan sistem operasi yang stabil dan aman selama 40 tahun lebih.</p></div>
+      <div class="card"><span class="card-icon">⚖️</span><div class="card-title">Hukum &amp; Etika</div><p class="card-body">Penggunaan HAKI dan lisensi perangkat lunak penting untuk melindungi karya digital dan mendorong penggunaan teknologi secara legal dan bertanggung jawab.</p></div>
+      <div class="card"><span class="card-icon">🌐</span><div class="card-title">Dampak Ganda</div><p class="card-body">Perkembangan TIK menimbulkan tantangan berupa kesenjangan digital, ketergantungan teknologi, dan e-waste yang perlu dikelola dengan bijak.</p></div>
+    </div>
+    <div class="eq">"Manusia harus mampu memanfaatkan teknologi secara bijak, kritis, dan bertanggung jawab agar perkembangan digital tidak hanya memberikan kemajuan teknologi, tetapi juga menciptakan dampak positif bagi masyarakat dan lingkungan."</div>
+    <div class="sdiv"><span class="sdiv-label">Daftar Pustaka</span><div class="sdiv-line"></div></div>
+    <div class="card">
+      <div class="card-title">Daftar Pustaka</div>
+      <p class="card-body" style="font-size:.78rem;line-height:2;text-align:justify;">
+        Apple Inc. (2000, January 5). Apple unveils Mac OS X. <em>Apple Newsroom</em>.<br>
+        <a href="https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/" target="_blank" class="ref-link">https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/</a><br><br>
+        Apple Inc. (2024). Apple Developer Documentation. <em>Apple Developer</em>.<br>
+        <a href="https://developer.apple.com/documentation/" target="_blank" class="ref-link">https://developer.apple.com/documentation/</a><br><br>
+        Apple Inc. (2024). Apple Environmental Progress Report 2026.<br>
+        <a href="https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf" target="_blank" class="ref-link">https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf</a><br><br>
+        Apple Inc. (2024). Human Interface Guidelines. <em>Apple Developer</em>.<br>
+        <a href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" class="ref-link">https://developer.apple.com/design/human-interface-guidelines/</a><br><br>
+        Apple Inc. (2024). macOS Sequoia Software License Agreement. <em>Apple Legal</em>.<br>
+        <a href="https://www.apple.com/legal/sla/" target="_blank" class="ref-link">https://www.apple.com/legal/sla/</a><br><br>
+        Badan Pusat Statistik. (2023). Statistik tenaga kerja sektor TIK Indonesia. <em>BPS RI</em>.<br>
+        <a href="https://www.bps.go.id" target="_blank" class="ref-link">https://www.bps.go.id</a><br><br>
+        Creative Commons. (2024). About the licenses.<br>
+        <a href="https://creativecommons.org/licenses/" target="_blank" class="ref-link">https://creativecommons.org/licenses/</a><br><br>
+        Free Software Foundation. (2007). GNU General Public License, version 3.<br>
+        <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" class="ref-link">https://www.gnu.org/licenses/gpl-3.0.html</a><br><br>
+        Glassdoor. (2024). iOS developer salary in Indonesia.<br>
+        <a href="https://www.glassdoor.com" target="_blank" class="ref-link">https://www.glassdoor.com</a><br><br>
+        IDC. (2024). Global PC market report Q4 2024. <em>International Data Corporation</em>.<br>
+        <a href="https://www.idc.com" target="_blank" class="ref-link">https://www.idc.com</a><br><br>
+        Kementerian Hukum dan HAM RI. (2014). Undang-Undang No. 28 Tahun 2014 tentang Hak Cipta. <em>Kemenkumham</em>.<br><br>
+        Kementerian Komunikasi dan Informatika RI. (2023). Peta okupasi nasional bidang informatika. <em>Kominfo</em>.<br>
+        <a href="https://www.kominfo.go.id" target="_blank" class="ref-link">https://www.kominfo.go.id</a><br><br>
+        Open Source Initiative. (2023). The MIT License.<br>
+        <a href="https://opensource.org/licenses/MIT" target="_blank" class="ref-link">https://opensource.org/licenses/MIT</a><br><br>
+        Penulis tidak diketahui. (2023). Fakta dampak teknologi sekarang ini dapat mempengaruhi kehidupan dan interaksi manusia di era digitalisasi. <em>Pemerintah Kabupaten Sarolangun</em>.<br>
+        <a href="https://sarolangunkab.go.id/artikel/baca/fakta-dampak-teknologi-sekarang-ini-dapat-mempengaruhi-kehidupan-dan-interaksi-manusia-di-era-digitalisasi" target="_blank" class="ref-link">https://sarolangunkab.go.id/artikel/baca/...</a><br><br>
+        Penulis tidak diketahui. (2022). Judul artikel tidak tersedia. <em>Technological Forecasting and Social Change</em>.<br>
+        <a href="https://www.sciencedirect.com/science/article/abs/pii/S0040162522001020" target="_blank" class="ref-link">https://www.sciencedirect.com/science/article/abs/pii/S0040162522001020</a><br><br>
+        Sinaga, D. (2023). Hak kekayaan intelektual di era digital. Dalam <em>Buku Siap Merdeka Belajar Informatika Kelas X</em> (hal. 179-195).<br><br>
+        Sinaga, D. (2023). Profesi di bidang informatika. Dalam <em>Buku Siap Merdeka Belajar Informatika Kelas X</em> (hal. 179-195).
+      </p>
+    </div>
+    <div style="text-align:center;padding:3rem 0;">
+      <p style="font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,3rem);color:var(--accent);font-style:italic;margin-bottom:1rem;">Sekian &amp; Terima Kasih</p>
+      <p style="font-family:'Space Mono',monospace;font-size:.85rem;letter-spacing:.3em;color:var(--text);text-transform:uppercase;margin-bottom:0;">~ Kelompok 6</p>
+      <p style="font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;color:var(--muted);margin-top:1rem;text-transform:uppercase;">SMA PL II Servasius &nbsp;|&nbsp; Kelas X.1 &nbsp;|&nbsp; 2026</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-title">Informatika Digest</div>
+  <p class="footer-sub">Transformasi Digital &amp; Peran Manusia &nbsp;·&nbsp; macOS Edition &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<script>
+const TABS = ['redaksi','pendahuluan','origin','law','impact','future','kesimpulan'];
+
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('.tab-btn')[TABS.indexOf(id)].classList.add('active');
+  window.scrollTo({ top: document.querySelector('nav').offsetTop, behavior: 'smooth' });
+}
+
+// Fade-in on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.card,.prof-card,.major-item,.lic-item,.haki-card,.tl-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease, border-color .3s, box-shadow .3s, background .3s';
+  io.observe(el);
+});
+
+document.querySelector('.scroll-hint').addEventListener('click', () => {
+  document.querySelector('nav').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
