@@ -1,0 +1,28 @@
+{
+  "name": "mac-os-development",
+  "version": "1.0.0",
+  "description": "Informatika Digest – macOS Edition E-Magazine",
+  "scripts": {
+    "dev": "npx serve .",
+    "preview": "npx serve ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ryui-kun/Mac-Os-Development.git"
+  },
+  "keywords": [
+    "macos",
+    "informatika",
+    "digital",
+    "magazine"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ryui-kun/Mac-Os-Development/issues"
+  },
+  "homepage": "https://github.com/Ryui-kun/Mac-Os-Development#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
