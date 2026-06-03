@@ -1,0 +1,27 @@
+{
+  "name": "mac-os-development",
+  "version": "1.0.0",
+  "description": "Informatika Digest – Transformasi Digital & Peran Manusia",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"No test specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ryui-kun/Mac-Os-Development.git"
+  },
+  "keywords": [
+    "macos",
+    "informatika",
+    "education"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ryui-kun/Mac-Os-Development/issues"
+  },
+  "homepage": "https://github.com/Ryui-kun/Mac-Os-Development#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
